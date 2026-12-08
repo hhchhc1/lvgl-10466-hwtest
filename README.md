@@ -33,11 +33,11 @@ the image. After the fix, all tiles render the scaled/cropped image.
 
 **Before** — `COVER` / `CONTAIN` / `STRETCH` and the 352x288 tile are blank:
 
-![before](media/before.jpg)
+![before](media/before-landscape.jpg)
 
 **After** — all tiles show the image:
 
-![after](media/after.jpg)
+![after](media/after-landscape.jpg)
 
 Serial log, before: 4x `Partially decoded images cannot be transformed`.
 After: no such warning.
