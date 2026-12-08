@@ -1,0 +1,58 @@
+# Target
+CONFIG_IDF_TARGET="esp32p4"
+CONFIG_ESP32P4_REV_MIN_1=y
+
+# Flash (the board has 16 MB)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# PSRAM (the DPI frame buffer lives here — must be as fast as the panel needs,
+# otherwise the DSI stream underruns and the screen stays black)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+# 200 MHz PSRAM needs the experimental-features gate (same as the reference firmware)
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_SPIRAM_SPEED_200M=y
+
+# LVGL is configured via Kconfig (no lv_conf.h)
+CONFIG_LV_CONF_SKIP=y
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_COLOR_DEPTH=16
+
+# The full-decode fix allocates a whole RGB888 frame (704*576*3 = 1.19 MB),
+# which cannot come from LVGL's 64 KB built-in pool. Use the C library heap and
+# let malloc fall back to PSRAM.
+# CONFIG_LV_USE_BUILTIN_MALLOC is not set
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# Software renderer, same feature set as the reporter's build.
+CONFIG_LV_USE_DRAW_SW=y
+CONFIG_LV_DRAW_SW_COMPLEX=y
+CONFIG_LV_DRAW_SW_SUPPORT_RGB565=y
+CONFIG_LV_DRAW_SW_SUPPORT_RGB565A8=y
+CONFIG_LV_DRAW_SW_SUPPORT_RGB888=y
+CONFIG_LV_DRAW_SW_SUPPORT_XRGB8888=y
+CONFIG_LV_DRAW_SW_SUPPORT_ARGB8888=y
+
+# TJpgDec — the decoder used by the reporter's JPEG.
+# On master, decoding a JPEG from a memory buffer goes through the FS layer,
+# so MEMFS must be enabled as well ('B' = 66).
+CONFIG_LV_USE_TJPGD=y
+CONFIG_LV_USE_FS_MEMFS=y
+CONFIG_LV_FS_MEMFS_LETTER=66
+
+# Route LVGL warnings to printf so the serial log shows the exact failure:
+# "Partially decoded images cannot be transformed".
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_LEVEL_WARN=y
+CONFIG_LV_LOG_PRINTF=y
+
+# Make hardware-accelerated renderers explicit so the SW path is the one in use.
+# CONFIG_LV_USE_DRAW_VG_LITE is not set
+# CONFIG_LV_USE_DRAW_G2D is not set
+
+# A bit more stack for the main task
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Single-app partition table is enough for a test firmware
+CONFIG_PARTITION_TABLE_SINGLE_APP=y

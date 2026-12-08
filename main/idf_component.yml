@@ -1,0 +1,12 @@
+## IDF Component Manager Manifest File
+##
+## LVGL is taken from the local master checkout (with / without the #10466 fix,
+## switched by apply_fix.ps1 / revert_fix.ps1) instead of the registry release,
+## so the decoder and draw code under test is exactly the one in the PR.
+dependencies:
+  lvgl/lvgl:
+    version: "*"
+    override_path: "../../lvgl-workspace/lv_port_pc_vscode/lvgl"
+  esp_lvgl_port: "~2.6.0"
+  espressif/esp_lcd_ili9881c: "^1.0.1"
+  idf: ">=5.4.0"

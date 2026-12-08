@@ -1,0 +1,15 @@
+# ESP-IDF build output
+build/
+build_log.txt
+*.log
+
+# Components fetched by the IDF component manager
+managed_components/
+
+# Generated configuration (sdkconfig.defaults is the source of truth)
+sdkconfig
+sdkconfig.old
+dependencies.lock
+
+# Editor / local files
+.vscode/
